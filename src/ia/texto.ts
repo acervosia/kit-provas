@@ -36,6 +36,10 @@ export function redigir(c:Caso,destino:Destino,agora:string){
     ' O prazo de 30 dias para resposta '+(agora>resposta(c.contestacao)?'terminou':'termina')+
     ' em '+dataBR(resposta(c.contestacao))+' (RGC, art. 61, § 1º). '+
     (c.resposta?'Recebi resposta em '+dataBR(c.resposta)+(c.aceita?' com aceite.':' com negativa.'):'Ainda não recebi resposta.'))
+  const vencidos=a.eventos.filter(e=>e.prazo&&!e.feito&&e.data<agora&&
+    (e.titulo.startsWith('Protocolo')||e.titulo.includes('pela Anatel')||e.titulo.startsWith('Resposta no Consumidor')))
+  if(vencidos.length) fatos.push('Prazos vencidos sem registro de conclusão — '+vencidos.map(e=>
+    e.titulo+' em '+dataBR(e.data)+' ('+e.base+')').join(', ')+'.')
   if(a.devida){
     const pedidos=[]
     if(a.pago) pedidos.push('a devolução automática em dobro, estimada em '+reais(a.estimativa)+

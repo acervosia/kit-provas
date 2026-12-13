@@ -48,7 +48,7 @@ export function Reclamacao(props:Acoes){
     <main className="limite">
       <h1>Reclamação pronta</h1>
       <label>Destino
-        <select value={destino} disabled={ocupado} onChange={e=>{
+        <select aria-label="Destino" value={destino} disabled={ocupado} onChange={e=>{
           escolher(e.target.value as Destino); escrever('');definir('');dizer('')
         }}>
           {destinos.map((d,i)=><option value={d} key={d}>{d}{i===0?' · Grátis':c.kit?'':' · Kit completo'}</option>)}

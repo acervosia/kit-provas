@@ -27,7 +27,7 @@ export function Cobrancas({lista,pedido,mudar}:Props) {
           defaultValue={f.valor?(f.valor/100).toFixed(2).replace('.',','):''}
           onChange={e=>alterar({valor:Math.round(Number(e.target.value.replace(',','.'))*100)||0})}/>
         <label>Já pagou essa cobrança?
-          <select value={f.paga?'sim':'nao'} onChange={e=>alterar({paga:e.target.value==='sim'})}>
+          <select aria-label="Já pagou essa cobrança?" value={f.paga?'sim':'nao'} onChange={e=>alterar({paga:e.target.value==='sim'})}>
             <option value="nao">Não paguei</option><option value="sim">Já paguei</option>
           </select>
         </label>

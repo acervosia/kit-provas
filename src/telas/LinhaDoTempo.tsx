@@ -9,6 +9,7 @@ import { baixar, calendario } from '../dados/banco'
 export function LinhaDoTempo(props:Acoes) {
   const {caso:c,ir}=props
   const [aberto,abrir]=useState(false)
+  const [historico,mostrar]=useState(false)
   const agora=hoje()
   const a=analisar(c,agora)
   return <>
@@ -44,11 +45,14 @@ export function LinhaDoTempo(props:Acoes) {
           <p className="mt-2">{e.detalhe}</p>
           {e.provas?.map((p,n)=><Botao key={n} className="livre !flex !text-left" onClick={()=>baixar(p.arquivo,p.nome)}>
             <Paperclip/>{p.nome}</Botao>)}
-          {e.prazo && <Botao className="livre -ml-2 !text-[var(--verde)]" onClick={()=>calendario(e.data,e.titulo,c.codigo)}>
+          {e.prazo && (historico || (pendente && e.data>=agora)) && <Botao className="livre -ml-2 !text-[var(--verde)]" onClick={()=>calendario(e.data,e.titulo,c.codigo)}>
             <CalendarPlus/>Adicionar ao calendário</Botao>}
         </li>
       })}</ol>
       <Botao className="w-full" onClick={()=>ir('provas')}><Plus/>Adicionar ou revisar provas ({c.provas.length})</Botao>
+      <Botao className="livre" aria-pressed={historico} onClick={()=>mostrar(!historico)}>
+        <CalendarPlus/>{historico?'Ocultar agenda de prazos anteriores':'Ver agenda de prazos anteriores'}
+      </Botao>
       <p className="miudo">Prazos calculados pelo RGC da Anatel (Res. 765/2023) e pelo CDC. Confira as datas dos seus documentos.</p>
     </main>
     <Barra><Botao className="principal" onClick={()=>ir('texto')}>Preparar reclamação<ArrowRight/></Botao></Barra>

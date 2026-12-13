@@ -5,7 +5,7 @@ header .limite { min-height:72px }
 .marca { display:flex; gap:10px; align-items:center; font:600 1.375rem var(--serifa); letter-spacing:-.04em }
 .marca svg { width:30px; height:30px; color:var(--verde) }
 main { padding-block:32px 40px }
-main > * + * { margin-top:24px }
+@layer base { :where(main > * + *) { margin-top:24px } }
 .botao { display:inline-flex; gap:8px; align-items:center; justify-content:center; border-radius:var(--raio);
   padding:11px 16px; border:1px solid #aaa79f; font-weight:600; line-height:1.35; text-align:center }
 .botao:hover,summary:hover { background:#ebe8e0 }
@@ -22,6 +22,7 @@ header .livre:last-child { margin-right:-8px }
 .aviso { position:fixed; bottom:100px; left:50%; transform:translateX(-50%); width:min(92%,480px);
   display:flex; align-items:center; justify-content:space-between; padding:8px 8px 8px 16px;
   background:var(--tinta); color:white; z-index:5; border-radius:var(--raio) }
+.aviso :focus-visible { outline-color:white }
 .aviso .livre:hover { background:#444 }
 dialog { margin:auto auto 0; width:min(100%,480px); max-width:100%; border-radius:20px 20px 0 0; padding:20px 24px 32px }
 dialog::backdrop { background:rgb(26 26 26 / 40%) }

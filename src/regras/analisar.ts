@@ -24,6 +24,10 @@ export function analisar(c:Caso, agora:string) {
     c.comprovante?'Recebimento confirmado.':'Confira o e-mail ou a correspondência. Prazo de 7 dias no pós-pago.',c.comprovante)
   let total=0, pago=0, aberto=0, fora=false
   const contestada=c.contestacao
+  const faturas=documentos('Fatura')
+  const recibos=documentos('Pagamento')
+  let indicePago=0
+  const quantidadePaga=c.cobrancas.filter(f=>f.paga).length
   c.cobrancas.forEach((f,i)=>{
     const depois=r.posterior(f.inicio,efeito)
     const limite=r.limiteCobranca(f.data)
@@ -34,10 +38,15 @@ export function analisar(c:Caso, agora:string) {
       else aberto+=f.valor
     }
     fora ||= passou
+    const provas=faturas.slice(i,i===c.cobrancas.length-1?undefined:i+1)
+    if(f.paga){
+      provas.push(...recibos.slice(indicePago,indicePago===quantidadePaga-1?undefined:indicePago+1))
+      indicePago++
+    }else if(!quantidadePaga && i===0) provas.push(...recibos)
     adicionar({data:f.data,titulo:'Cobrança de '+reais(f.valor),base:'RGC, art. 58',
       detalhe:(f.paga?'Paga':'Não paga')+' • Uso a partir de '+dataBR(f.inicio)+'. '+
         (depois?'Período posterior ao cancelamento.':'Confira a parte proporcional até a rescisão. Parcela excluída da estimativa.'),
-      provas:i===0?documentos('Fatura','Pagamento'):[]})
+      provas})
     if(!contestada || passou) prazo(limite,'Limite para contestar','RGC, art. 60',
       passou?'Passaram mais de 3 anos. Confira a data e procure orientação.':'Até 3 anos da cobrança.')
   })

@@ -22,7 +22,8 @@ export const esquema = z.object({
   && (!c.resposta || (c.contestacao && c.resposta>=c.contestacao))
   && (!c.retorno || (c.consumidor && c.retorno>=c.consumidor))
   && (!c.respostaAnatel || (c.anatel && c.respostaAnatel>=c.anatel))
-  && (!c.anatel || c.protocolo || c.numero)
+  && (!c.anatel || (c.anatel>=c.pedido && (c.protocolo || c.numero)))
+  && (!c.consumidor || c.consumidor>=c.pedido)
   && (!c.numero || c.contestacao))
 export type Caso = z.infer<typeof esquema>
 export type Prova = Caso['provas'][number]

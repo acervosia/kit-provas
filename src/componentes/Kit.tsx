@@ -16,8 +16,8 @@ export function Kit({caso:c,salvar}:Acoes){
     <p>Pagamento único para o caso <strong>{c.codigo}</strong>. Libera os três canais extras e o dossiê para imprimir ou compartilhar.</p>
     {pix && <a className="botao principal" href={pix} target="_blank" rel="noreferrer"><QrCode/>Pagar com Pix</a>}
     {whatsapp && <a className="botao" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle/>Pedir código pelo WhatsApp</a>}
-    {!pix && <p className="miudo">Pix ainda indisponível.</p>}
-    {!whatsapp && <p className="miudo">WhatsApp ainda indisponível. Se já tem um código, use o campo abaixo.</p>}
+    {!pix && <Botao disabled><QrCode/>Pix indisponível</Botao>}
+    {!whatsapp && <Botao disabled><MessageCircle/>WhatsApp indisponível</Botao>}
     <form className="grupo" onSubmit={e=>{
       e.preventDefault()
       const codigo=String(new FormData(e.currentTarget).get('codigo')).trim().toUpperCase()
