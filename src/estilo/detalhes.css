@@ -1,0 +1,24 @@
+.eixo { padding-top:12px }
+.eixo li { position:relative; padding:0 0 28px 44px }
+.eixo li::before { content:""; position:absolute; top:26px; left:13px; height:calc(100% - 23px); border-left:1px solid #b7baae }
+.eixo li:last-child::before { display:none }
+.marco { display:grid; place-items:center; width:28px; height:28px; position:absolute; left:0; top:0; border-radius:50% }
+.marco svg { width:17px; height:17px; stroke-width:2.4 }
+progress { appearance:none; border:none; background:var(--linha); color:var(--verde) }
+progress::-webkit-progress-bar { background:var(--linha) }
+progress::-webkit-progress-value { background:var(--verde) }
+progress::-moz-progress-bar { background:var(--verde) }
+.texto { line-height:1.65; white-space:pre-wrap; max-width:70ch }
+.acoes .botao { flex-direction:column; font-size:.8125rem; padding-inline:2px; gap:4px }
+.imprimir { display:none }
+@media(min-width:640px) {
+  .acoes .botao { flex-direction:row; font-size:1rem; gap:10px }
+}
+@media print {
+  #raiz > :not(.imprimir) { display:none }
+  #raiz, .imprimir { display:block }
+  .imprimir li { margin-block:12px; break-inside:avoid }
+  .imprimir h2 { margin-block:24px 12px }
+  .imprimir img { max-height:75vh; break-before:page; object-fit:contain }
+  :root { background:white }
+}
