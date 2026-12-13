@@ -4,6 +4,18 @@ import tailwind from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      onwarn(aviso, mostrar) {
+        // O Zod menciona a anotação PURE em dois comentários explicativos.
+        // O Rollup já descarta esses comentários sem alterar o código executável.
+        if (aviso.code === 'INVALID_ANNOTATION' &&
+          /zod\/v4\/core\/(util|regexes)\.js$/.test(aviso.id?.replaceAll('\\','/') || '') &&
+          /Wrapped in a|Anchors a pattern/.test(aviso.message)) return
+        mostrar(aviso)
+      }
+    }
+  },
   plugins: [react(), tailwind(), VitePWA({
     registerType: 'autoUpdate',
     manifest: {
