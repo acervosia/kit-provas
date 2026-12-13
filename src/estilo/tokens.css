@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "@fontsource/source-serif-4/latin-600.css";
+
+:root {
+  --papel: #f7f5f0;
+  --tinta: #1a1a1a;
+  --apoio: #62615d;
+  --linha: #e4e1d9;
+  --verde: #2f6b4f;
+  --ambar: #b7791f;
+  --ocre: #80500c;
+  --tijolo: #b23a2e;
+  --folha: #fff;
+  --raio: 12px;
+  --serifa: "Source Serif 4", Georgia, serif;
+  font: 400 16px/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta);
+  background: var(--papel);
+  accent-color: var(--verde);
+  scrollbar-color: #aaa79f var(--papel);
+}
+::selection { background: #cce4d6 }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px }
+h1,h2,h3 { font-family:var(--serifa); font-weight:600; text-wrap:balance; line-height:1.12; letter-spacing:-.03em }
+h1 { font-size:clamp(2.125rem,5vw,3rem) }
+h2 { font-size:1.625rem }
+h3 { font-size:1.25rem }
+strong,b { font-weight:600 }
+small,.miudo { font-size:.875rem; color:var(--apoio); line-height:1.45 }
+svg { width:20px; height:20px; stroke-width:1.8; flex:none }
+button,a,summary { cursor:pointer; text-underline-offset:4px; min-height:44px; min-width:44px }
+input,select { width:100%; min-width:0; min-height:48px; border-radius:var(--raio); padding:10px 12px;
+  border:1px solid #89877f; background:white; font-weight:400; color:var(--tinta); caret-color:var(--verde) }
+label { display:grid; gap:6px; font-weight:600; min-width:0 }
+button:disabled { cursor:wait; opacity:.65 }
+* { min-width:0; overflow-wrap:anywhere }
+@media (prefers-reduced-motion:no-preference) {
+  button,a { transition:background-color .16s ease-out }
+}
