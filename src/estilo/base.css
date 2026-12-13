@@ -1,0 +1,46 @@
+@import "./tokens.css";
+.limite { width:min(100% - 40px, 736px); margin-inline:auto }
+header { border-bottom:1px solid var(--linha) }
+header .limite { min-height:72px }
+.marca { display:flex; gap:10px; align-items:center; font:600 1.375rem var(--serifa); letter-spacing:-.04em }
+.marca svg { width:30px; height:30px; color:var(--verde) }
+main { padding-block:32px 40px }
+main > * + * { margin-top:24px }
+.botao { display:inline-flex; gap:8px; align-items:center; justify-content:center; border-radius:var(--raio);
+  padding:11px 16px; border:1px solid #aaa79f; font-weight:600; line-height:1.35; text-align:center }
+.botao:hover,summary:hover { background:#ebe8e0 }
+.principal { background:var(--tinta); color:white; border-color:var(--tinta); min-height:52px }
+.principal:hover { background:#343732 }
+.livre { border:0; padding:8px; font-size:.9375rem }
+header .livre:first-child { margin-left:-8px }
+header .livre:last-child { margin-right:-8px }
+.folha { padding:20px; border-radius:var(--raio); border:1px solid var(--linha); background:var(--folha) }
+.barra { position:sticky; bottom:0; padding:12px 0 max(12px,env(safe-area-inset-bottom));
+  background:var(--papel); border-top:1px solid var(--linha); z-index:2; margin-top:auto }
+.barra .botao { flex:1 }
+#raiz { display:flex; min-height:100svh; flex-direction:column }
+.aviso { position:fixed; bottom:100px; left:50%; transform:translateX(-50%); width:min(92%,480px);
+  display:flex; align-items:center; justify-content:space-between; padding:8px 8px 8px 16px;
+  background:var(--tinta); color:white; z-index:5; border-radius:var(--raio) }
+.aviso .livre:hover { background:#444 }
+dialog { margin:auto auto 0; width:min(100%,480px); max-width:100%; border-radius:20px 20px 0 0; padding:20px 24px 32px }
+dialog::backdrop { background:rgb(26 26 26 / 40%) }
+.verde { color:var(--verde); background:#e6f1e9 }
+.amarelo { color:var(--ocre); background:#fff2d5 }
+.vermelho { color:var(--tijolo); background:#fbece8 }
+.selo { display:inline-block; font-weight:600; padding:4px 10px; border-radius:20px; font-size:.8125rem }
+.grupo { display:grid; gap:16px }
+summary { display:flex; align-items:center; font-weight:600; gap:8px }
+summary::after { content:""; width:9px; height:9px; border:solid currentColor; border-width:0 2px 2px 0;
+  transform:rotate(45deg); margin-left:auto; margin-right:8px }
+details[open] > summary::after { transform:rotate(225deg) }
+details[open] > summary { margin-bottom:16px }
+details summary::-webkit-details-marker { display:none }
+html { scroll-padding:20px 0 104px }
+@media(min-width:700px){
+  main { padding-block:48px }
+  .folha { padding:28px }
+  dialog { margin:auto; border-radius:20px }
+  header .limite { min-height:80px }
+  .barra { padding-block:20px }
+}
