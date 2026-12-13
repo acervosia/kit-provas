@@ -1,23 +1,18 @@
 # Kit de Provas — estado
 
 ## Pronto
+- PWA de cinco telas, cadastro editável, provas locais, prazos R1–R12, calendário, backup e dossiê.
+- Reclamação gratuita, quatro destinos, bloqueio R11 e liberação do kit por caso.
+- Build, 23 testes e 10 capturas em 390 e 1280 px. Cenário Vivo com R$ 259,80 estimados.
+- Veja [ENTREGA.md](ENTREGA.md) e [MAPA.md](MAPA.md).
 
-- [Briefing](BRIEF.md), 7 imagens JPG e o guia LEIAME.md preservados. Versão de origem `e76ab36`.
-- [Plano](PLAN.md), [prompt para o Codex](PROMPT-CODEX.md), [mapa](MAPA.md) e [decisões](DECISOES.md) disponíveis.
-- Git local ligado a `acervosia/kit-provas` pelo remoto `origin`.
+## Simulações
+- Texto local sem chave, feriados fixos de 2026–2027 e lista de códigos de demonstração.
+- A IA real depende das variáveis de servidor. Pix e WhatsApp dependem de dados comerciais públicos.
 
-## Simulações previstas
-
-- `// MOCK:` texto sem chave, lista de feriados de 2026–2027 e códigos fixos de liberação. Ainda sem implementação.
-
-## Pendências
-
-- O desenvolvimento ainda não começou. Build, testes, capturas e publicação ficam para a execução do MVP.
+## Limites
+- Sem deploy, sem teste do provedor real ou de pagamento. O navegador mantém os dados apenas neste aparelho.
+- Backups grandes exigem memória. A impressão lista PDFs para anexar separadamente.
 
 ## Próxima tarefa
-
-No Codex, abra esta pasta em Worktree a partir da main local e envie a mensagem abaixo.
-
-```text
-$mvp Leia MAPA.md e ESTADO.md. Execute PROMPT-CODEX.md do Kit de Provas seguindo o PLAN.md já aprovado. Trabalhe só neste repositório.
-```
+- Configurar a Vercel, testar em aparelho físico e validar pagamentos no servidor antes de cobrar pelo kit.

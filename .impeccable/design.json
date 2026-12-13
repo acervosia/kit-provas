@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T18:58:00.270Z",
+  "title": "Kit de Provas",
+  "extensions": {
+    "colorMeta": {
+      "tinta": {"role": "primary", "displayName": "Tinta", "canonical": "#1a1a1a", "tonalRamp": ["oklch(15% 0.0000 0.0)", "oklch(26% 0.0000 0.0)", "oklch(38% 0.0000 0.0)", "oklch(49% 0.0000 0.0)", "oklch(61% 0.0000 0.0)", "oklch(72% 0.0000 0.0)", "oklch(84% 0.0000 0.0)", "oklch(95% 0.0000 0.0)"]},
+      "verde": {"role": "secondary", "displayName": "Verde escuro", "canonical": "#2f6b4f", "tonalRamp": ["oklch(15% 0.0780 161.1)", "oklch(26% 0.0780 161.1)", "oklch(38% 0.0780 161.1)", "oklch(49% 0.0780 161.1)", "oklch(61% 0.0780 161.1)", "oklch(72% 0.0780 161.1)", "oklch(84% 0.0780 161.1)", "oklch(95% 0.0780 161.1)"]},
+      "ambar": {"role": "secondary", "displayName": "Âmbar", "canonical": "#b7791f", "tonalRamp": ["oklch(15% 0.1248 70.4)", "oklch(26% 0.1248 70.4)", "oklch(38% 0.1248 70.4)", "oklch(49% 0.1248 70.4)", "oklch(61% 0.1248 70.4)", "oklch(72% 0.1248 70.4)", "oklch(84% 0.1248 70.4)", "oklch(95% 0.1248 70.4)"]},
+      "ocre": {"role": "secondary", "displayName": "Ocre", "canonical": "#80500c", "tonalRamp": ["oklch(15% 0.0990 68.3)", "oklch(26% 0.0990 68.3)", "oklch(38% 0.0990 68.3)", "oklch(49% 0.0990 68.3)", "oklch(61% 0.0990 68.3)", "oklch(72% 0.0990 68.3)", "oklch(84% 0.0990 68.3)", "oklch(95% 0.0990 68.3)"]},
+      "tijolo": {"role": "secondary", "displayName": "Vermelho tijolo", "canonical": "#b23a2e", "tonalRamp": ["oklch(15% 0.1579 29.2)", "oklch(26% 0.1579 29.2)", "oklch(38% 0.1579 29.2)", "oklch(49% 0.1579 29.2)", "oklch(61% 0.1579 29.2)", "oklch(72% 0.1579 29.2)", "oklch(84% 0.1579 29.2)", "oklch(95% 0.1579 29.2)"]},
+      "fundo-verde": {
+        "role": "secondary",
+        "displayName": "Verde claro",
+        "canonical": "#e6f1e9",
+        "tonalRamp": ["oklch(15% 0.0158 154.5)", "oklch(26% 0.0158 154.5)", "oklch(38% 0.0158 154.5)", "oklch(49% 0.0158 154.5)", "oklch(61% 0.0158 154.5)", "oklch(72% 0.0158 154.5)", "oklch(84% 0.0158 154.5)", "oklch(95% 0.0158 154.5)"]
+      },
+      "fundo-amarelo": {
+        "role": "secondary",
+        "displayName": "Amarelo claro",
+        "canonical": "#fff2d5",
+        "tonalRamp": ["oklch(15% 0.0404 86.7)", "oklch(26% 0.0404 86.7)", "oklch(38% 0.0404 86.7)", "oklch(49% 0.0404 86.7)", "oklch(61% 0.0404 86.7)", "oklch(72% 0.0404 86.7)", "oklch(84% 0.0404 86.7)", "oklch(95% 0.0404 86.7)"]
+      },
+      "fundo-vermelho": {
+        "role": "secondary",
+        "displayName": "Vermelho claro",
+        "canonical": "#fbece8",
+        "tonalRamp": ["oklch(15% 0.0172 35.3)", "oklch(26% 0.0172 35.3)", "oklch(38% 0.0172 35.3)", "oklch(49% 0.0172 35.3)", "oklch(61% 0.0172 35.3)", "oklch(72% 0.0172 35.3)", "oklch(84% 0.0172 35.3)", "oklch(95% 0.0172 35.3)"]
+      },
+      "papel": {"role": "neutral", "displayName": "Papel", "canonical": "#f7f5f0", "tonalRamp": ["oklch(15% 0.0070 88.6)", "oklch(26% 0.0070 88.6)", "oklch(38% 0.0070 88.6)", "oklch(49% 0.0070 88.6)", "oklch(61% 0.0070 88.6)", "oklch(72% 0.0070 88.6)", "oklch(84% 0.0070 88.6)", "oklch(95% 0.0070 88.6)"]},
+      "folha": {"role": "neutral", "displayName": "Folha branca", "canonical": "#fff", "tonalRamp": ["oklch(15% 0.0000 0.0)", "oklch(26% 0.0000 0.0)", "oklch(38% 0.0000 0.0)", "oklch(49% 0.0000 0.0)", "oklch(61% 0.0000 0.0)", "oklch(72% 0.0000 0.0)", "oklch(84% 0.0000 0.0)", "oklch(95% 0.0000 0.0)"]},
+      "apoio": {"role": "neutral", "displayName": "Cinza de apoio", "canonical": "#62615d", "tonalRamp": ["oklch(15% 0.0064 95.2)", "oklch(26% 0.0064 95.2)", "oklch(38% 0.0064 95.2)", "oklch(49% 0.0064 95.2)", "oklch(61% 0.0064 95.2)", "oklch(72% 0.0064 95.2)", "oklch(84% 0.0064 95.2)", "oklch(95% 0.0064 95.2)"]},
+      "linha": {"role": "neutral", "displayName": "Divisória", "canonical": "#e4e1d9", "tonalRamp": ["oklch(15% 0.0112 89.7)", "oklch(26% 0.0112 89.7)", "oklch(38% 0.0112 89.7)", "oklch(49% 0.0112 89.7)", "oklch(61% 0.0112 89.7)", "oklch(72% 0.0112 89.7)", "oklch(84% 0.0112 89.7)", "oklch(95% 0.0112 89.7)"]},
+      "borda-botao": {
+        "role": "neutral",
+        "displayName": "Borda de botão",
+        "canonical": "#aaa79f",
+        "tonalRamp": ["oklch(15% 0.0119 89.8)", "oklch(26% 0.0119 89.8)", "oklch(38% 0.0119 89.8)", "oklch(49% 0.0119 89.8)", "oklch(61% 0.0119 89.8)", "oklch(72% 0.0119 89.8)", "oklch(84% 0.0119 89.8)", "oklch(95% 0.0119 89.8)"]
+      },
+      "borda-campo": {
+        "role": "neutral",
+        "displayName": "Borda de campo",
+        "canonical": "#89877f",
+        "tonalRamp": ["oklch(15% 0.0120 95.3)", "oklch(26% 0.0120 95.3)", "oklch(38% 0.0120 95.3)", "oklch(49% 0.0120 95.3)", "oklch(61% 0.0120 95.3)", "oklch(72% 0.0120 95.3)", "oklch(84% 0.0120 95.3)", "oklch(95% 0.0120 95.3)"]
+      },
+      "tinta-hover": {
+        "role": "primary",
+        "displayName": "Tinta sob o cursor",
+        "canonical": "#343732",
+        "tonalRamp": ["oklch(15% 0.0095 132.6)", "oklch(26% 0.0095 132.6)", "oklch(38% 0.0095 132.6)", "oklch(49% 0.0095 132.6)", "oklch(61% 0.0095 132.6)", "oklch(72% 0.0095 132.6)", "oklch(84% 0.0095 132.6)", "oklch(95% 0.0095 132.6)"]
+      },
+      "papel-hover": {
+        "role": "neutral",
+        "displayName": "Papel sob o cursor",
+        "canonical": "#ebe8e0",
+        "tonalRamp": ["oklch(15% 0.0112 89.7)", "oklch(26% 0.0112 89.7)", "oklch(38% 0.0112 89.7)", "oklch(49% 0.0112 89.7)", "oklch(61% 0.0112 89.7)", "oklch(72% 0.0112 89.7)", "oklch(84% 0.0112 89.7)", "oklch(95% 0.0112 89.7)"]
+      }
+    },
+    "typographyMeta": {
+      "display": {"displayName": "Título principal", "purpose": "Identificar a tela."},
+      "headline": {"displayName": "Seção", "purpose": "Separar blocos."},
+      "title": {"displayName": "Subtítulo", "purpose": "Nomear um caso."},
+      "body": {"displayName": "Corpo", "purpose": "Apresentar os fatos."},
+      "label": {"displayName": "Rótulo", "purpose": "Identificar o campo."},
+      "apoio": {"displayName": "Apoio", "purpose": "Explicar um detalhe."},
+      "selo": {"displayName": "Selo", "purpose": "Informar a situação do prazo."},
+      "botao": {"displayName": "Botão", "purpose": "Indicar a ação."}
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "fundo",
+        "value": "background-color .16s ease-out",
+        "purpose": "Alterar o fundo de links e botões quando não houver preferência por movimento reduzido."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "acoes",
+        "value": "640px"
+      },
+      {
+        "name": "folha",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "principal",
+      "description": "Avançar no registro.",
+      "html": "<button type=\"button\" class=\"ds-principal\">Continuar</button>",
+      "css": ".ds-principal{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:52px;background:var(--tinta,#1a1a1a);color:white;padding:11px 16px;border:1px solid var(--tinta,#1a1a1a);border-radius:var(--raio,12px);font:600 16px/1.35 system-ui,sans-serif;cursor:pointer}.ds-principal:hover{background:#343732}.ds-principal:focus-visible{outline:3px solid var(--verde,#2f6b4f);outline-offset:3px}.ds-principal:disabled{background:var(--papel,#f7f5f0);color:var(--apoio,#62615d);cursor:not-allowed}@media(prefers-reduced-motion:no-preference){.ds-principal{transition:background-color .16s ease-out}}"
+    },
+    {
+      "name": "Botão secundário",
+      "kind": "button",
+      "refersTo": "secundario",
+      "description": "Ação complementar com borda.",
+      "html": "<button type=\"button\" class=\"ds-secundario\">Adicionar prova</button>",
+      "css": ".ds-secundario{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;background:transparent;color:var(--tinta,#1a1a1a);padding:11px 16px;border:1px solid #aaa79f;border-radius:var(--raio,12px);font:600 16px/1.35 system-ui,sans-serif;cursor:pointer}.ds-secundario:hover{background:#ebe8e0}.ds-secundario:focus-visible{outline:3px solid var(--verde,#2f6b4f);outline-offset:3px}.ds-secundario:disabled{background:var(--papel,#f7f5f0);color:var(--apoio,#62615d);cursor:not-allowed}@media(prefers-reduced-motion:no-preference){.ds-secundario{transition:background-color .16s ease-out}}"
+    },
+    {
+      "name": "Voltar",
+      "kind": "nav",
+      "refersTo": "livre",
+      "description": "Retornar à lista pelo cabeçalho.",
+      "html": "<button type=\"button\" class=\"ds-livre\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7M19 12H5\"/></svg>Meus casos</button>",
+      "css": ".ds-livre{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;background:transparent;color:var(--tinta,#1a1a1a);padding:8px;border:0;border-radius:var(--raio,12px);font:600 15px/1.35 system-ui,sans-serif;cursor:pointer}.ds-livre:hover{background:#ebe8e0}.ds-livre:focus-visible{outline:3px solid var(--verde,#2f6b4f);outline-offset:3px}.ds-livre:disabled{background:var(--papel,#f7f5f0);color:var(--apoio,#62615d);cursor:not-allowed}@media(prefers-reduced-motion:no-preference){.ds-livre{transition:background-color .16s ease-out}}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Identificar o registro da operadora.",
+      "html": "<label class=\"ds-rotulo\">Protocolo<input class=\"ds-campo\" type=\"text\"></label>",
+      "css": ".ds-rotulo{display:grid;gap:6px;color:var(--tinta,#1a1a1a);font:600 16px/1.5 system-ui,sans-serif}.ds-campo{min-width:0;min-height:48px;padding:10px 12px;border:1px solid #89877f;border-radius:var(--raio,12px);background:white;color:var(--tinta,#1a1a1a);caret-color:var(--verde,#2f6b4f);font:400 16px/1.5 system-ui,sans-serif}.ds-campo:focus-visible{outline:3px solid var(--verde,#2f6b4f);outline-offset:3px}"
+    },
+    {
+      "name": "Folha",
+      "kind": "card",
+      "refersTo": "folha",
+      "description": "Agrupar informações relacionadas.",
+      "html": "<section class=\"ds-folha\"><h2 class=\"ds-titulo\">Documentos</h2>Fatura e comprovante de pagamento</section>",
+      "css": ".ds-folha{padding:20px;background:var(--folha,#fff);color:var(--tinta,#1a1a1a);border:1px solid var(--linha,#e4e1d9);border-radius:var(--raio,12px);font:400 16px/1.5 system-ui,sans-serif}.ds-titulo{margin:0 0 16px;font:600 26px/1.12 var(--serifa,'Source Serif 4',Georgia,serif);letter-spacing:-.03em}@media(min-width:700px){.ds-folha{padding:28px}}"
+    },
+    {
+      "name": "No prazo",
+      "kind": "chip",
+      "refersTo": "selo-verde",
+      "description": "Identificar a situação com texto e cor.",
+      "html": "<span class=\"ds-verde\">No prazo</span>",
+      "css": ".ds-verde{display:inline-block;padding:4px 10px;border-radius:20px;background:#e6f1e9;color:var(--verde,#2f6b4f);font:600 13px/1.5 system-ui,sans-serif}"
+    },
+    {
+      "name": "Vence em 2 dias",
+      "kind": "chip",
+      "refersTo": "selo-amarelo",
+      "description": "Identificar a situação com texto e cor.",
+      "html": "<span class=\"ds-amarelo\">Vence em 2 dias</span>",
+      "css": ".ds-amarelo{display:inline-block;padding:4px 10px;border-radius:20px;background:#fff2d5;color:var(--ocre,#80500c);font:600 13px/1.5 system-ui,sans-serif}"
+    },
+    {
+      "name": "Prazo vencido",
+      "kind": "chip",
+      "refersTo": "selo-vermelho",
+      "description": "Identificar a situação com texto e cor.",
+      "html": "<span class=\"ds-vermelho\">Prazo vencido</span>",
+      "css": ".ds-vermelho{display:inline-block;padding:4px 10px;border-radius:20px;background:#fbece8;color:var(--tijolo,#b23a2e);font:600 13px/1.5 system-ui,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Pasta de documentos bem organizada",
+    "overview": "O fundo de papel e as folhas brancas separam os registros do caso. A tinta escura destaca a próxima ação. A pessoa consegue conferir o que já reuniu e o que ainda precisa fazer.\n\nAs cinco telas mantêm a mesma ordem de leitura no celular e no computador. Títulos com serifa identificam cada assunto. Datas, valores e instruções usam a fonte do aparelho.",
+    "keyCharacteristics": [
+      "Uma coluna central com margens livres.",
+      "Prazos com texto e cor.",
+      "Controles ao alcance do polegar."
+    ],
+    "rules": [
+      {
+        "name": "Leitura do prazo",
+        "section": "colors",
+        "body": "Indique a situação por escrito mesmo quando houver uma cor de destaque."
+      }
+    ],
+    "dos": [
+      "Mantenha alvos de toque de pelo menos 44 × 44 px.",
+      "Confira as cinco telas em 390 e 1280 px, inclusive com nomes de arquivo longos.",
+      "Use texto em português brasileiro e deixe o foco de teclado visível."
+    ],
+    "donts": [
+      "Evite gradientes, brilho, sombras pesadas e ilustrações genéricas.",
+      "Não substitua ícones por emojis.",
+      "Não apresente uma estimativa como valor garantido."
+    ]
+  }
+}

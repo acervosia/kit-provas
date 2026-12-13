@@ -19,3 +19,79 @@
 - [06-reclamacao-amie-texto.jpg](referencias/06-reclamacao-amie-texto.jpg) — Texto da reclamação.
 - [07-lista-casos-alan.jpg](referencias/07-lista-casos-alan.jpg) — Lista de casos.
 - [LEIAME.md](referencias/LEIAME.md) — Guia de uso das referências.
+
+## Uso e decisões
+
+- README.md — instalação, variáveis, testes e importação.
+- ENTREGA.md — resultado, conferência e publicação.
+- PROXIMOS-PASSOS.md — próximos setores e ideias adiadas.
+- PRODUCT.md — público, uso e princípios do produto.
+- DESIGN.md — tipografia, cores e convenções da interface.
+- .impeccable/ — documentação do sistema visual.
+- .impeccable/design.json — componentes e limites de tela.
+- referencias/ADAPTACAO.md — decisões de cada tela com base nos prints.
+
+## Aplicativo
+
+- package.json — dependências e comandos npm.
+- package-lock.json — versões fixadas pelo npm.
+- tsconfig.json — checagem estrita de tipos.
+- vite.config.ts — React, Tailwind, instalação e cache offline.
+- vercel.json — redirecionamento da aplicação fora da API.
+- .env.example — configuração privada e variáveis públicas vazias.
+- index.html — entrada em português.
+- public/ — recursos da instalação.
+- public/pasta-192.png — ícone pequeno.
+- public/pasta-512.png — ícone grande.
+- api/ — código exclusivo do servidor.
+- api/gerar-reclamacao.ts — valida o texto e chama a IA quando configurada.
+- src/ — interface e regras usadas no aparelho.
+- src/inicio.tsx — navegação, abertura e gravação.
+- src/dados/ — modelos e arquivos locais.
+- src/dados/caso.ts — tipos, validação dos registros e valores iniciais.
+- src/dados/banco.ts — IndexedDB, backup, downloads e calendário.
+- src/regras/ — motor independente da interface.
+- src/regras/datas.ts — datas, moeda, estados e feriados.
+- src/regras/prazos.ts — R1 a R12 com referências legais.
+- src/regras/analisar.ts — eventos, cálculo por parcela e próximo passo.
+- src/ia/ — montagem do texto.
+- src/ia/texto.ts — fatos, modelo local e destinos.
+- src/ia/prompts/ — instruções do provedor.
+- src/ia/prompts/reclamacao.ts — limites da redação no servidor.
+- src/estilo/ — apresentação.
+- src/estilo/tokens.css — paleta, fontes, foco e controles.
+- src/estilo/base.css — estrutura, cabeçalho, botões e folhas.
+- src/estilo/detalhes.css — progresso, eventos e impressão.
+- src/componentes/ — controles reutilizáveis e blocos internos.
+- src/componentes/Base.tsx — campos, botões, aviso, navegação e modal.
+- src/componentes/Cobrancas.tsx — datas, valores e pagamentos.
+- src/componentes/Andamento.tsx — protocolos, respostas, canais e encerramento.
+- src/componentes/Kit.tsx — Pix, WhatsApp e liberação de teste.
+- src/componentes/Dossie.tsx — impressão e compartilhamento autorizado.
+- src/telas/ — as cinco telas.
+- src/telas/MeusCasos.tsx — lista, estado vazio e backup.
+- src/telas/NovoCaso.tsx — cadastro e edição por perguntas.
+- src/telas/Provas.tsx — câmera, galeria, arquivos e classificação.
+- src/telas/LinhaDoTempo.tsx — orientação, eventos, documentos e prazos.
+- src/telas/Reclamacao.tsx — destino, texto local ou ajustado e ações.
+
+## Verificação
+
+- testes/ — testes automatizados do Vitest.
+- testes/prazos.test.ts — regras e cores dos prazos.
+- testes/fluxo.test.ts — exemplo, segurança do texto, API e validação de dados.
+- scripts/ — verificação no navegador.
+- scripts/conferir.mjs — cenário Vivo, capturas, dimensões, acessibilidade e console.
+- scripts/estados.mjs — backup, exportação, kit, canais e uso offline.
+- entrega/ — evidências do teste com dados fictícios.
+- entrega/prints/ — capturas finais das cinco telas.
+- entrega/prints/meus-casos-390.png — lista em 390 px.
+- entrega/prints/meus-casos-1280.png — lista em 1280 px.
+- entrega/prints/novo-caso-390.png — pergunta de serviço em 390 px.
+- entrega/prints/novo-caso-1280.png — pergunta de serviço em 1280 px.
+- entrega/prints/provas-390.png — três documentos em 390 px.
+- entrega/prints/provas-1280.png — três documentos em 1280 px.
+- entrega/prints/linha-do-tempo-390.png — prazos e estimativa em 390 px.
+- entrega/prints/linha-do-tempo-1280.png — prazos e estimativa em 1280 px.
+- entrega/prints/reclamacao-390.png — texto para a operadora em 390 px.
+- entrega/prints/reclamacao-1280.png — texto para a operadora em 1280 px.
