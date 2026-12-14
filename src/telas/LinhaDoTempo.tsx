@@ -49,6 +49,15 @@ export function LinhaDoTempo(props:Acoes) {
             <CalendarPlus/>Adicionar ao calendário</Botao>}
         </li>
       })}</ol>
+      {a.provasDoCaso.length>0 && <Folha className="grupo">
+        <h2>Faturas e recibos do caso</h2>
+        <p className="miudo">Confira nos arquivos a qual cobrança cada documento se refere.</p>
+        <ul>{a.provasDoCaso.map((p,i)=><li key={i}>
+          <Botao className="livre !text-left" onClick={()=>baixar(p.arquivo,p.nome)}>
+            <Paperclip/>{p.nome}
+          </Botao>
+        </li>)}</ul>
+      </Folha>}
       <Botao className="w-full" onClick={()=>ir('provas')}><Plus/>Adicionar ou revisar provas ({c.provas.length})</Botao>
       <Botao className="livre" aria-pressed={historico} onClick={()=>mostrar(!historico)}>
         <CalendarPlus/>{historico?'Ocultar agenda de prazos anteriores':'Ver agenda de prazos anteriores'}

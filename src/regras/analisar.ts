@@ -24,11 +24,10 @@ export function analisar(c:Caso, agora:string) {
     c.comprovante?'Recebimento confirmado.':'Confira o e-mail ou a correspondência. Prazo de 7 dias no pós-pago.',c.comprovante)
   let total=0, pago=0, aberto=0, fora=false
   const contestada=c.contestacao
-  const faturas=documentos('Fatura')
-  const recibos=documentos('Pagamento')
-  let indicePago=0
-  const quantidadePaga=c.cobrancas.filter(f=>f.paga).length
-  c.cobrancas.forEach((f,i)=>{
+  const comprovantes=documentos('Fatura','Pagamento')
+  const cobrancaUnica=c.cobrancas.length===1
+  const provasDoCaso=cobrancaUnica?[]:comprovantes
+  c.cobrancas.forEach(f=>{
     const depois=r.posterior(f.inicio,efeito)
     const limite=r.limiteCobranca(f.data)
     const passou=limite<(contestada||agora)
@@ -38,15 +37,10 @@ export function analisar(c:Caso, agora:string) {
       else aberto+=f.valor
     }
     fora ||= passou
-    const provas=faturas.slice(i,i===c.cobrancas.length-1?undefined:i+1)
-    if(f.paga){
-      provas.push(...recibos.slice(indicePago,indicePago===quantidadePaga-1?undefined:indicePago+1))
-      indicePago++
-    }else if(!quantidadePaga && i===0) provas.push(...recibos)
     adicionar({data:f.data,titulo:'Cobrança de '+reais(f.valor),base:'RGC, art. 58',
       detalhe:(f.paga?'Paga':'Não paga')+' • Uso a partir de '+dataBR(f.inicio)+'. '+
         (depois?'Período posterior ao cancelamento.':'Confira a parte proporcional até a rescisão. Parcela excluída da estimativa.'),
-      provas})
+      provas:cobrancaUnica?comprovantes:undefined})
     if(!contestada || passou) prazo(limite,'Limite para contestar','RGC, art. 60',
       passou?'Passaram mais de 3 anos. Confira a data e procure orientação.':'Até 3 anos da cobrança.')
   })
@@ -91,5 +85,5 @@ export function analisar(c:Caso, agora:string) {
   if(!pago&&!aberto) passo=fora?'Confira o limite de 3 anos e procure orientação.':'Confira o período cobrado antes de reclamar.'
   if(devida) passo=(devida.tardia?'Prazo vencido. ':'')+(pago?'Peça a devolução em dobro.':'Peça o cancelamento do valor em aberto.')
   if(c.encerrado) passo='Caso encerrado. Reabra se precisar atualizar o andamento.'
-  return {eventos,efeito,total,pago,aberto,estimativa,devida,canal,status,passo,principal,fora}
+  return {eventos,provasDoCaso,efeito,total,pago,aberto,estimativa,devida,canal,status,passo,principal,fora}
 }

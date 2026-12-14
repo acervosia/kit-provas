@@ -53,7 +53,7 @@
 - src/regras/ — motor independente da interface.
 - src/regras/datas.ts — datas, moeda, estados e feriados.
 - src/regras/prazos.ts — R1 a R12 com referências legais.
-- src/regras/analisar.ts — eventos, cálculo por parcela e próximo passo.
+- src/regras/analisar.ts — eventos, provas agrupadas, cálculo por parcela e próximo passo.
 - src/ia/ — montagem do texto.
 - src/ia/texto.ts — fatos, modelo local e destinos.
 - src/ia/prompts/ — instruções do provedor.
@@ -79,7 +79,7 @@
 
 - testes/ — testes automatizados do Vitest.
 - testes/prazos.test.ts — regras e cores dos prazos.
-- testes/fluxo.test.ts — exemplo, segurança do texto, API e validação de dados.
+- testes/fluxo.test.ts — exemplo, provas com várias cobranças, segurança do texto, API e validação de dados.
 - scripts/ — verificação no navegador.
 - scripts/conferir.mjs — cenário Vivo, capturas, dimensões, acessibilidade e console.
 - scripts/estados.mjs — backup, exportação, kit, canais e uso offline.
@@ -93,5 +93,7 @@
 - entrega/prints/provas-1280.png — três documentos em 1280 px.
 - entrega/prints/linha-do-tempo-390.png — prazos e estimativa em 390 px.
 - entrega/prints/linha-do-tempo-1280.png — prazos e estimativa em 1280 px.
+- entrega/prints/linha-do-tempo-provas-agrupadas-390.png — recibo agrupado no caso em 390 px.
+- entrega/prints/linha-do-tempo-provas-agrupadas-1280.png — recibo agrupado no caso em 1280 px.
 - entrega/prints/reclamacao-390.png — texto para a operadora em 390 px.
 - entrega/prints/reclamacao-1280.png — texto para a operadora em 1280 px.

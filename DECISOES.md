@@ -24,8 +24,10 @@
 - Nenhuma implantação ou mensagem automática. Commits novos usam o endereço noreply do projeto.
 
 - A agenda oferece primeiro prazos ativos. Para incluir anteriores, use o botão no final da linha do tempo.
-- Em múltiplas cobranças, faturas e recibos são ligados aos eventos na ordem de cadastro. A validação usa Zod 4.6.7. O build filtra dois avisos de comentários explicativos dessa biblioteca.
+- A validação usa Zod 4.6.7. O build filtra dois avisos de comentários explicativos dessa biblioteca.
 - As verificações automatizadas usam o Edge em modo invisível, aberto pelo próprio script e encerrado ao concluir.
+
+- Com várias cobranças no mesmo caso, a linha do tempo agrupa faturas e recibos. A ordem de envio não indica a cobrança a que cada arquivo pertence. Os backups mantêm o formato existente.
 
 ## Fontes consultadas
 

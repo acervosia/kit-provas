@@ -38,7 +38,7 @@ export function Provas({caso:c,ir,salvar}:Acoes){
     <main className="limite">
       <h1>Provas</h1>
       <p className="mt-3">Junte faturas, recibos e prints. Selecione o tipo de cada documento.</p>
-      {c.cobrancas.length>1 && <p className="miudo">Adicione faturas e recibos na ordem em que cadastrou as cobranças.</p>}
+      {c.cobrancas.length>1 && <p className="miudo">A linha do tempo agrupa faturas e recibos deste caso.</p>}
       {!c.provas.length && <p className="miudo">Ainda sem anexos. Você pode adicioná-los depois.</p>}
       <ul>{c.provas.map((p,i)=><li key={i} className="flex items-start gap-3 py-5 border-b border-[var(--linha)]">
         <button aria-label={'Baixar '+p.nome} onClick={()=>baixar(p.arquivo,p.nome)}

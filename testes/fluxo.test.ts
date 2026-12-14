@@ -25,6 +25,17 @@ test('exclui consumo anterior e separa cobranças em aberto',()=>{
   expect(a.estimativa).toBe(25980)
   expect(a.total).toBe(38970)
 })
+test('agrupa faturas e o único recibo quando há duas cobranças pagas',()=>{
+  const primeira=caso.cobrancas[0]
+  const segunda={...primeira,data:'2026-11-05',valor:15990}
+  const recibo={nome:'recibo-da-segunda.pdf',tipo:'Pagamento' as const,data,
+    arquivo:'data:application/pdf;base64,JVBERg=='}
+  const fatura={...recibo,nome:'fatura-da-segunda.pdf',tipo:'Fatura' as const}
+  const analise=analisar({...caso,cobrancas:[primeira,segunda],provas:[recibo,fatura]},data)
+  const provasNasCobrancas=analise.eventos.filter(e=>e.titulo.startsWith('Cobrança de')).flatMap(e=>e.provas??[])
+  expect(provasNasCobrancas).toEqual([])
+  expect(analise.provasDoCaso).toEqual([recibo,fatura])
+})
 test('backup inválido e links inseguros',()=>{
   expect(esquema.safeParse({...caso,provas:[{nome:'falso'}]}).success).toBe(false)
   expect(seguro('javascript:alert(1)')).toBe('')
