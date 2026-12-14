@@ -38,3 +38,12 @@ button:disabled { cursor:not-allowed; color:var(--apoio); background:var(--papel
 @media (prefers-reduced-motion:no-preference) {
   button,a { transition:background-color .16s ease-out }
 }
+
+/* Leitura e navegação em telas pequenas */
+input::placeholder, textarea::placeholder { color: #59645f; opacity: 1; }
+:where(button, a, input, textarea, select, summary) { scroll-margin-block: 16px; }
+@media (max-width: 600px) {
+  body :is(input:not([type=checkbox],[type=radio]), textarea, select) { font-size: max(1rem, 16px); }
+  h1, h2, legend { overflow-wrap: anywhere; }
+}
+h1[tabindex='-1']:focus { outline: none; }

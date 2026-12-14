@@ -12,8 +12,11 @@
 - A IA real depende das variáveis de servidor. Pix e WhatsApp dependem de dados comerciais públicos.
 
 ## Limites
-- Sem deploy, sem teste do provedor real ou de pagamento. O navegador mantém os dados apenas neste aparelho.
+- Sem teste do provedor real ou de pagamento. O navegador mantém os dados apenas neste aparelho.
 - Backups grandes exigem memória. A impressão lista PDFs para anexar separadamente.
 
 ## Próxima tarefa
-- Configurar a Vercel, testar em aparelho físico e validar pagamentos no servidor antes de cobrar pelo kit.
+- Testar em aparelho físico e validar pagamentos no servidor antes de cobrar pelo kit.
+
+## Vercel · 14/12/2026
+- [Versão publicada](https://kit-provas.vercel.app). Entrada em 320, 390 e 1280 px e reabertura offline verificadas. IA sem chave real.

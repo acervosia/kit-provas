@@ -36,3 +36,7 @@
 - [Anatel Consumidor](https://www.gov.br/pt-br/servicos/atendimento-ao-consumidor)
 - [Consumidor.gov.br](https://consumidor.gov.br/pages/conteudo/publico/1)
 - [Feriados de 2026](https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026/)
+
+## Publicação de 14/12/2026
+
+A prévia usa o domínio público da Vercel com pedido de não indexação. Envio manual do app, sem referências locais, documentos de teste ou segredos. Os campos têm contraste reforçado e espaço para o foco do teclado. Não houve configuração de IA paga ou cobrança.

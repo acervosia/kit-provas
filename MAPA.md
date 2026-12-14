@@ -97,3 +97,5 @@
 - entrega/prints/linha-do-tempo-provas-agrupadas-1280.png — recibo agrupado no caso em 1280 px.
 - entrega/prints/reclamacao-390.png — texto para a operadora em 390 px.
 - entrega/prints/reclamacao-1280.png — texto para a operadora em 1280 px.
+
+- entrega/prints/vercel-390.png e vercel-1280.png — entrada publicada no celular e no computador.
