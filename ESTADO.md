@@ -1,9 +1,9 @@
 # Kit de Provas — estado
 
-## Pronto
+## MVP concluído em 13/12/2026
 - PWA de cinco telas, cadastro editável, provas locais, prazos R1–R12, calendário, backup e dossiê.
 - Reclamação gratuita, quatro destinos, bloqueio R11 e liberação do kit por caso.
-- Build, 23 testes e 10 capturas em 390 e 1280 px. Cenário Vivo com R$ 259,80 estimados.
+- Build, 24 testes e 12 capturas em 390 e 1280 px. Cenário Vivo com R$ 259,80 estimados.
 - Em casos com várias cobranças, a linha do tempo agrupa faturas e recibos e mantém os downloads e backups existentes.
 - Veja [ENTREGA.md](ENTREGA.md) e [MAPA.md](MAPA.md).
 

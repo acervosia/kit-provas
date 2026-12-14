@@ -17,10 +17,10 @@ Os dados ficam no navegador. Use Exportar backup antes de limpar o armazenamento
 
 ## Conferência
 
-- TypeScript estrito, build e 23 testes passaram. A versão de produção tem cache offline após a primeira visita.
+- TypeScript estrito, build e 24 testes passaram. A versão de produção tem cache offline após a primeira visita.
 - Cenário fictício Vivo com três provas. Pedido sem atendente na sexta, 23/10/2026, com efeito em 27/10/2026. Cobrança paga de R$ 129,90. Contestação em 08/11 sem resposta até 13/12.
 - Prazo vencido em 08/12 e devolução automática estimada em R$ 259,80, sem juros nem correção. Se escolhida a via bancária, prazo estimado em 07/01/2027.
-- Dez capturas em 390 e 1280 px. Conferidos a lista, o cadastro, as provas, a linha do tempo e o texto. Testados também backup, arquivo .ics, código inválido e válido, R11, modo offline, impressão e cópia.
+- Doze capturas em 390 e 1280 px, incluindo o caso de duas cobranças com um recibo. Conferidos a lista, o cadastro, as provas, a linha do tempo e o texto. Testados também backup, arquivo .ics, código inválido e válido, R11, modo offline, impressão e cópia.
 - Revisão visual e de acessibilidade com Impeccable, Playwright e axe. Sem cortes, rolagem horizontal, erros no console ou violações automáticas nos estados capturados. O teste em navegador não substitui ensaio em celulares físicos.
 - Auditoria interna de 19/20. Acessibilidade 4, responsividade 4, tema 4 e implementação 4. Desempenho 3 pela leitura integral das provas na memória durante o backup. Evite arquivos grandes em aparelhos com pouco espaço.
 - Ajustes finais de alcance no celular e prioridade de agenda. As decisões e fontes estão em [DECISOES.md](DECISOES.md).
