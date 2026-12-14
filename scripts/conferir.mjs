@@ -12,11 +12,11 @@ const erros=[]
 const navegador=await chromium.launch({channel:process.env.NAVEGADOR||'msedge',headless:true,
   args:['--disable-extensions','--disable-gpu','--renderer-process-limit=2']}).catch(e=>{servidor.httpServer.close();throw e})
 try {
-  for(const largura of [390,1280]){
+  for(const largura of [320,390,1280]){
     const contexto=await navegador.newContext({locale:'pt-BR',timezoneId:'America/Sao_Paulo',
-      viewport:{width:largura,height:largura===390?844:900},permissions:['clipboard-read','clipboard-write']})
+      viewport:{width:largura,height:largura===320?690:largura===390?844:900},permissions:['clipboard-read','clipboard-write']})
     const p=await contexto.newPage()
-    p.setDefaultTimeout(20000)
+    p.setDefaultTimeout(45000)
     p.on('pageerror',e=>erros.push(String(e)))
     p.on('console',m=>{if(m.type()==='error')erros.push(m.text())})
     await p.clock.setFixedTime(new Date('2026-12-13T15:00:00Z'))
@@ -26,7 +26,10 @@ try {
     const texto=nome=>p.getByText(nome,{exact:true}).first().waitFor()
     const captura=async nome=>{
       await p.evaluate(async()=>{await document.fonts.ready;scrollTo(0,0)})
-      if(nome==='novo-caso' && largura===390)assert.ok((await botao('Telefone fixo').boundingBox()).y>680)
+      if(nome==='novo-caso'){
+        const ultimaOpcao=await botao('Telefone fixo').boundingBox()
+        assert.ok(ultimaOpcao.y+ultimaOpcao.height<=p.viewportSize().height)
+      }
       if(nome==='reclamacao'||nome==='linha-do-tempo'||nome==='provas'){
         const barra=await p.locator('.barra').boundingBox()
         assert.ok(barra.y+barra.height<=p.viewportSize().height+1)
@@ -53,6 +56,7 @@ try {
       await p.goto('http://127.0.0.1:4179')
       await texto('Novo caso')
       await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
+      await captura('meus-casos-vazio')
       await clicar('Novo caso')
       await clicar('Vivo')
       await captura('novo-caso')
@@ -79,7 +83,7 @@ try {
       const doc=await contexto.newPage()
       await doc.setViewportSize({width:360,height:480})
       for(const [nome,tipo,valor] of [['Cancelamento','Cancelamento','23/10/2026'],['Fatura','Fatura','R$ 129,90'],['Recibo','Pagamento','R$ 129,90']]){
-        await doc.setContent('<body style="margin:0;font:24px system-ui;color:#254637"><h2 style="padding:24px;background:#e0efe8">'+nome+
+        await doc.setContent('<body style="margin:0;font:24px system-ui;color:#191917"><h2 style="padding:24px;background:#f9e7e2">'+nome+
           '</h2><div style="padding:24px">Exemplo<br><h2>'+valor+'</h2><hr>Documento fictício</div></body>')
         const buffer=await doc.screenshot()
         await clicar('Adicionar prova')

@@ -10,6 +10,7 @@ import { LinhaDoTempo } from './telas/LinhaDoTempo'
 import { Reclamacao } from './telas/Reclamacao'
 import './estilo/base.css'
 import './estilo/detalhes.css'
+import './estilo/fichas.css'
 
 function Aplicativo(){
   const [casos,atualizar]=useState<Caso[]>([])

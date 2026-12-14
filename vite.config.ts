@@ -21,9 +21,9 @@ export default defineConfig({
     manifest: {
       name: 'Kit de Provas', short_name: 'Kit de Provas', lang: 'pt-BR',
       description: 'Cobrança depois do cancelamento',
-      theme_color: '#F7F5F0', background_color: '#F7F5F0', display: 'standalone',
+      theme_color: '#F3F3F1', background_color: '#F3F3F1', display: 'standalone',
       icons: [192,512].map(n=>({src:'/pasta-'+n+'.png',sizes:n+'x'+n,type:'image/png'}))
     },
-    workbox: { globPatterns:['**/*.{js,css,html,woff2,png}'], navigateFallbackDenylist:[/^\/api(\/|$)/] }
+    workbox: { globPatterns:['**/*.{js,css,html,woff2,png,svg}'], navigateFallbackDenylist:[/^\/api(\/|$)/] }
   })]
 })

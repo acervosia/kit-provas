@@ -29,6 +29,13 @@
 
 - Com várias cobranças no mesmo caso, a linha do tempo agrupa faturas e recibos. A ordem de envio não indica a cobrança a que cada arquivo pertence. Os backups mantêm o formato existente.
 
+## Redesign de 14/12/2026
+
+- Usamos somente Shop como referência visual do redesign. A linha de rastreio conecta os eventos e dá destaque às pendências. A ordem dos eventos e as regras do caso seguem o funcionamento existente.
+- A pasta e o ícone foram desenhados para o Kit de Provas. Newsreader é servida pelo próprio app e incluída no cache offline. O corpo da carta mantém Source Serif 4.
+- A lista usa fichas em sequência, com o botão Novo caso visível mesmo quando vazia. As provas têm índice de arquivos. Em telas largas, a linha do tempo separa próximos passos e histórico, e a carta separa texto e anexos.
+- As capturas `vercel-*.png` registram a interface já publicada. As demais capturas novas documentam a revisão local.
+
 ## Fontes consultadas
 
 - [RGC da Anatel, anexo à Resolução 765](https://informacoes.anatel.gov.br/legislacao/resolucoes/2023/1900-resolucao-765)

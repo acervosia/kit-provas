@@ -45,8 +45,12 @@ export function Reclamacao(props:Acoes){
   }
   return <>
     <Cabecalho voltar={()=>ir('linha')} nome="Linha do tempo" acao={<small>Caso {c.codigo}</small>}/>
-    <main className="limite">
-      <h1>Reclamação pronta</h1>
+    <main className="limite carta-ficha">
+      <div className="titulo-ficha"><div className="grupo">
+        <span className="aba-ficha">Caso {c.codigo}</span>
+        <h1>Reclamação pronta</h1>
+      </div></div>
+      <div className="canais-ficha grupo">
       <label>Destino
         <select aria-label="Destino" value={destino} disabled={ocupado} onChange={e=>{
           escolher(e.target.value as Destino); escrever('');definir('');dizer('')
@@ -54,24 +58,28 @@ export function Reclamacao(props:Acoes){
           {destinos.map((d,i)=><option value={d} key={d}>{d}{i===0?' · Grátis':c.kit?'':' · Kit completo'}</option>)}
         </select>
       </label>
+      {livre && !bloqueado && !site && <Campo rotulo={destino==='Procon'?'Site do Procon do seu estado':'Site da operadora'}
+        type="url" placeholder="https://" value={url} onChange={e=>definir(e.target.value)}/>}
+      </div>
       {bloqueado?<Folha className="grupo">
         <h2>Falta o protocolo</h2>
         <p>Para reclamar na Anatel, informe o protocolo da operadora em “Atualizar andamento”.</p>
         <Botao onClick={()=>ir('linha')}>Voltar à linha do tempo</Botao>
       </Folha>:!livre?<Kit {...props}/>:<>
-        {!site && <Campo rotulo={destino==='Procon'?'Site do Procon do seu estado':'Site da operadora'}
-          type="url" placeholder="https://" value={url} onChange={e=>definir(e.target.value)}/>}
-        <Folha><p className="texto">{texto}</p></Folha>
-        <section className="grupo"><h2>Anexe estas provas</h2>
+        <Folha className="papel-carta">
+          <div className="protocolo-carta"><span>Texto da reclamação</span><span>{c.operadora} · {c.servico}</span></div>
+          <p className="texto">{texto}</p>
+        </Folha>
+        <section className="grupo anexos-carta"><h2>Anexe estas provas</h2>
           {c.provas.length?<ul>{c.provas.map((p,i)=><li className="flex gap-2 py-1" key={i}>
             <Check/>{p.tipo} · {p.nome}</li>)}</ul>:<p>Separe a fatura, o protocolo e o comprovante de pagamento, se houver.</p>}
           <Botao onClick={()=>ir('provas')}><Paperclip/>Revisar provas</Botao>
-        </section>
         <details><summary>Ajustar o texto com IA</summary>
           <p className="miudo mb-3">Ao ajustar, você envia o texto do caso, incluindo protocolos, ao serviço de IA. Os arquivos ficam no aparelho. Datas, pedidos e artigos são mantidos.</p>
           <Botao disabled={ocupado} onClick={gerar}>{ocupado?'Ajustando…':'Ajustar redação'}</Botao>
         </details>
         {c.kit?<Dossie caso={c} texto={texto}/>:<p className="miudo">Para imprimir o dossiê, selecione um dos destinos do Kit completo.</p>}
+        </section>
       </>}
     </main>
     {!bloqueado&&livre && <div className="barra acoes"><div className="limite flex gap-1">

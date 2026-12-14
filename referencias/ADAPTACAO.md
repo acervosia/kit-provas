@@ -1,5 +1,15 @@
 # Referências adaptadas
 
+## Redesign de 14/12/2026 · Shop
+
+[Shop · Delivery progress · Mobbin](https://mobbin.com/screens/16ce2d9c-a707-494b-b47d-39e484ecbd42?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp)
+
+A referência visual está em `referencias/visual-mobbin.webp` na worktree. O arquivo fica local. O redesign aplica a linha de rastreio vertical, datas discretas e pontos conectados do Shop à sequência de cobranças. Pendências se destacam em vermelhão. As fichas, a ilustração de pasta, os títulos em serifa e a composição da carta são próprios do Kit de Provas.
+
+## Histórico do MVP
+
+As referências abaixo registram as decisões de fluxo anteriores ao redesign.
+
 ## Tela: Meus casos ← referência: Alan / lista (07)
 Elemento | Decisão | Motivo
 ---|---|---

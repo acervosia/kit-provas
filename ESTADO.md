@@ -7,6 +7,11 @@
 - Em casos com várias cobranças, a linha do tempo agrupa faturas e recibos e mantém os downloads e backups existentes.
 - Veja [ENTREGA.md](ENTREGA.md) e [MAPA.md](MAPA.md).
 
+## Redesign local · 14/12/2026
+- Nova identidade inspirada na estrutura de rastreio do Shop, aplicada às cinco telas, aos estados e ao ícone PWA.
+- 24 testes, build e fluxo completo conferidos em 320, 390 e 1280 px. Capturas em entrega/prints, incluindo Meus casos vazio.
+- A versão publicada citada abaixo continua sendo a do MVP anterior.
+
 ## Simulações
 - Texto local sem chave, feriados fixos de 2026–2027 e lista de códigos de demonstração.
 - A IA real depende das variáveis de servidor. Pix e WhatsApp dependem de dados comerciais públicos.

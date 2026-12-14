@@ -1,0 +1,76 @@
+.aba-ficha { display:inline-flex; align-items:center; gap:7px; padding:7px 12px 6px; width:fit-content;
+  font:500 .72rem/1.35 var(--tecnica); color:var(--tinta); background:var(--fundo); border-left:2px solid var(--acento);
+  border-radius:0 7px 0 0 }
+.capa-ficha, .titulo-ficha { display:grid; gap:12px; align-content:start }
+.capa-ficha, .titulo-ficha { padding-bottom:20px; border-bottom:1px solid var(--linha) }
+.capa-ficha > .botao, .titulo-ficha > .botao { justify-self:start }
+.capa-ficha p, .titulo-ficha p { max-width:47ch; color:var(--apoio) }
+.pasta-vazia { display:grid; gap:26px; align-items:center; padding:clamp(20px,5vw,52px);
+  background:var(--folha); border:1px solid var(--linha); border-top:2px solid var(--tinta) }
+.pasta-vazia p { margin-top:8px; max-width:37ch; color:var(--apoio) }
+.pasta-desenho { width:min(100%,290px); height:auto; justify-self:center }
+.lista-arquivo { display:grid; margin-top:30px }
+.lista-arquivo > h2 { width:fit-content; padding:9px 15px 5px; border-radius:4px 10px 0 0;
+  background:var(--tinta); color:white; font:600 .82rem/1.5 system-ui,sans-serif }
+.ficha-caso { display:grid; grid-template-columns:minmax(0,1fr) 24px; gap:12px; align-items:center; width:100%;
+  padding:16px; text-align:left; background:var(--folha); border:1px solid var(--linha); border-top:0 }
+.ficha-caso:first-of-type { border-top:2px solid var(--tinta) }
+.ficha-caso:hover { background:#f9f9f6 }
+.ficha-caso h3 { margin-block:6px 2px }
+.ficha-caso .codigo, .ficha-caso .prazo-ficha { font:400 .72rem/1.5 var(--tecnica); color:var(--apoio) }
+.ficha-caso .valor-ficha strong { display:block; font:620 1.6rem/1.08 var(--serifa); white-space:nowrap }
+.ficha-caso .prazo-ficha { grid-column:1/-1; padding-top:10px; border-top:1px solid var(--linha) }
+.ficha-caso > svg { grid-column:2; grid-row:1 / span 2; color:var(--acento) }
+.rodape-arquivo { display:grid; align-items:center; gap:10px; padding-block:16px }
+.rodape-arquivo p { max-width:54ch }
+.formulario-ficha { display:grid; gap:18px; align-items:start }
+.formulario-ficha > * { margin:0 }
+.formulario-ficha h1 { font-size:clamp(2.55rem,5.6vw,4.65rem); margin-top:20px }
+.identificacao-ficha { border-bottom:1px solid var(--linha); padding-bottom:20px }
+.identificacao-ficha progress { display:block; margin-block:14px; width:100%; height:5px }
+.etapa-ficha { font:400 .72rem/1.4 var(--tecnica); color:var(--apoio) }
+.revisao-ficha { border:1px dashed var(--linha); text-align:left }
+.respostas-ficha { display:grid; gap:10px; padding:16px; background:var(--folha); border:1px solid var(--linha); border-top:3px solid var(--tinta) }
+.respostas-ficha .opcao { justify-content:space-between; text-align:left; padding-block:13px }
+.respostas-ficha .opcao svg { color:var(--acento) }
+.respostas-ficha .opcao[data-revisada] { background:var(--acento-claro); border-color:var(--acento) }
+.painel-provas { border:1px solid var(--linha); border-top:2px solid var(--tinta); padding:clamp(12px,3vw,24px); background:var(--folha) }
+.painel-provas > h2 { margin:4px 0 12px }
+.painel-provas li { border-bottom:1px solid var(--linha) }
+.painel-provas li:last-child { border-bottom:0 }
+.painel-provas .arquivo-miniatura { background:var(--fundo); border:1px solid var(--linha); border-radius:3px; overflow:hidden }
+.painel-provas .arquivo-miniatura img { display:block; width:100%; height:100%; object-fit:cover }
+.rastreio { display:grid; gap:24px; align-items:start }
+.andamento-ficha { border-left:3px solid var(--acento) }
+.andamento-ficha .estimativa-ficha { font:620 2rem/1.12 var(--serifa); color:var(--acento-escuro) }
+.historico-ficha { padding:clamp(14px,3vw,28px); border:1px solid var(--linha); border-top:2px solid var(--tinta); background:var(--folha) }
+.apoio-ficha { display:grid; gap:12px; align-items:start; margin-top:18px }
+.apoio-ficha > .livre { justify-self:start; text-align:left }
+.carta-ficha { display:grid; gap:18px; align-items:start }
+.carta-ficha > * { margin:0 }
+.carta-ficha > .titulo-ficha { grid-column:1/-1 }
+.papel-carta { border-top:3px solid var(--tinta); border-radius:0; padding:clamp(17px,4vw,40px); }
+.papel-carta .protocolo-carta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  font:400 .72rem/1.45 var(--tecnica); color:var(--apoio); padding-bottom:14px; margin-bottom:20px; border-bottom:1px dashed var(--linha) }
+.canais-ficha, .anexos-carta { background:var(--folha); padding:16px; border:1px solid var(--linha); border-top:2px solid var(--tinta) }
+.anexos-carta details { border-top:1px solid var(--linha) }
+@media(min-width:740px){
+  .capa-ficha, .titulo-ficha { grid-template-columns:1fr auto; align-items:end }
+  .capa-ficha p, .titulo-ficha p { margin-top:8px }
+  .capa-ficha > .botao, .titulo-ficha > .botao { justify-self:end }
+  .pasta-vazia { grid-template-columns:1.15fr 1fr; min-height:290px }
+  .ficha-caso { grid-template-columns:minmax(210px,1fr) minmax(140px,.52fr) minmax(210px,.75fr) 24px; column-gap:22px; padding:16px 22px }
+  .ficha-caso .prazo-ficha { grid-column:auto; border:0; padding:0 }
+  .ficha-caso > svg { grid-column:auto; grid-row:auto }
+  .rodape-arquivo { grid-template-columns:1fr auto }
+  .formulario-ficha { grid-template-columns:1fr minmax(300px,.8fr); gap:clamp(32px,6vw,90px); margin-top:30px }
+  .formulario-ficha .respostas-ficha { padding:23px }
+  .identificacao-ficha { padding-bottom:36px }
+  .rastreio { grid-template-columns:minmax(215px,.56fr) minmax(0,1fr); gap:30px }
+  .rastreio .historico-ficha { grid-column:2; grid-row:1 / span 3 }
+  .rastreio .apoio-ficha { grid-column:1; margin-top:0 }
+  .carta-ficha { grid-template-columns:minmax(0,1fr) minmax(248px,.42fr); gap:24px }
+  .carta-ficha .canais-ficha { grid-column:2; grid-row:2 }
+  .carta-ficha .papel-carta { grid-column:1; grid-row:2 / span 2 }
+  .carta-ficha .anexos-carta { grid-column:2; grid-row:3 }
+}

@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react'
-import { ArrowLeft, FolderCheck, X } from 'lucide-react'
+import { ArrowLeft, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import type { Caso } from '../dados/caso'
 
@@ -18,10 +18,10 @@ export function Aviso({texto,fechar}:{texto:string,fechar:()=>void}) {
   return <div role="alert" className="aviso">{texto}<Botao aria-label="Fechar aviso" className="livre" onClick={fechar}><X/></Botao></div>
 }
 export function Cabecalho({voltar,nome,acao}:{voltar?:()=>void,nome?:string,acao?:ReactNode}) {
-  return <header><div className="limite flex items-center justify-between gap-2">
-    {voltar?<Botao className="livre" onClick={voltar}><ArrowLeft/>{nome}</Botao>:
-      <div className="marca"><FolderCheck/>Kit de Provas</div>}
-    {acao}
+  return <header className="cabecalho-app"><div className="limite">
+    {voltar?<Botao className="livre retorno" onClick={voltar}><ArrowLeft/>{nome}</Botao>:
+      <div className="marca"><img src="/pasta-192.png" alt=""/>Kit de Provas</div>}
+    {acao ?? <span className="indice">Arquivo local</span>}
   </div></header>
 }
 export function Barra({children}:{children:ReactNode}) {

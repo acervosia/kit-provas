@@ -19,6 +19,7 @@
 - [06-reclamacao-amie-texto.jpg](referencias/06-reclamacao-amie-texto.jpg) — Texto da reclamação.
 - [07-lista-casos-alan.jpg](referencias/07-lista-casos-alan.jpg) — Lista de casos.
 - [LEIAME.md](referencias/LEIAME.md) — Guia de uso das referências.
+- referencias/visual-mobbin.webp — referência visual Shop, mantida localmente.
 
 ## Uso e decisões
 
@@ -43,6 +44,7 @@
 - public/ — recursos da instalação.
 - public/pasta-192.png — ícone pequeno.
 - public/pasta-512.png — ícone grande.
+- public/pasta-arquivo.svg — ilustração original para o arquivo vazio.
 - api/ — código exclusivo do servidor.
 - api/gerar-reclamacao.ts — valida o texto e chama a IA quando configurada.
 - src/ — interface e regras usadas no aparelho.
@@ -62,6 +64,7 @@
 - src/estilo/tokens.css — paleta, fontes, foco e controles.
 - src/estilo/base.css — estrutura, cabeçalho, botões e folhas.
 - src/estilo/detalhes.css — progresso, eventos e impressão.
+- src/estilo/fichas.css — composição das cinco telas, lista, cadastro, provas, rastreio e carta.
 - src/componentes/ — controles reutilizáveis e blocos internos.
 - src/componentes/Base.tsx — campos, botões, aviso, navegação e modal.
 - src/componentes/Cobrancas.tsx — datas, valores e pagamentos.
@@ -84,7 +87,15 @@
 - scripts/conferir.mjs — cenário Vivo, capturas, dimensões, acessibilidade e console.
 - scripts/estados.mjs — backup, exportação, kit, canais e uso offline.
 - entrega/ — evidências do teste com dados fictícios.
-- entrega/prints/ — capturas finais das cinco telas.
+- entrega/prints/ — capturas finais das cinco telas e registro do estado vazio.
+- entrega/prints/meus-casos-vazio-320.png — arquivo vazio em 320 px.
+- entrega/prints/meus-casos-vazio-390.png — arquivo vazio em 390 px.
+- entrega/prints/meus-casos-vazio-1280.png — arquivo vazio em 1280 px.
+- entrega/prints/meus-casos-320.png — lista em 320 px.
+- entrega/prints/novo-caso-320.png — pergunta de serviço em 320 px.
+- entrega/prints/provas-320.png — três documentos em 320 px.
+- entrega/prints/linha-do-tempo-320.png — prazos e estimativa em 320 px.
+- entrega/prints/reclamacao-320.png — texto para a operadora em 320 px.
 - entrega/prints/meus-casos-390.png — lista em 390 px.
 - entrega/prints/meus-casos-1280.png — lista em 1280 px.
 - entrega/prints/novo-caso-390.png — pergunta de serviço em 390 px.

@@ -26,7 +26,7 @@ export function NovoCaso({caso,salvar,ir,editar}:Acoes & {editar:boolean}){
   const anteriores=['',c.operadora,c.servico,dataBR(c.pedido),c.atendente?'Com atendente':'Sem atendente',
     c.protocolo||'Sem protocolo',c.cobrancas.length===1?'1 cobrança':c.cobrancas.length+' cobranças','Já contestei']
   function opcao(nome:string,acao:()=>void,selecionada=false){
-    return <Botao key={nome} className="!justify-between !py-4 bg-white text-left" onClick={acao}>
+    return <Botao key={nome} className="opcao" data-revisada={selecionada && visitada>=etapa || undefined} onClick={acao}>
       {nome}{selecionada && visitada>=etapa?<Check/>:<ChevronRight/>}
     </Botao>
   }
@@ -37,13 +37,17 @@ export function NovoCaso({caso,salvar,ir,editar}:Acoes & {editar:boolean}){
     <Cabecalho voltar={voltar} nome="Voltar" acao={<Botao className="livre" onClick={()=>{
       if(confirm('Sair sem salvar as alterações?')) ir(editar?'linha':'casos')
     }}>Sair</Botao>}/>
-    <main className="limite flex flex-col flex-1 !max-w-[560px]">
-      <div className="flex justify-between miudo"><strong>{editar?'Editar caso':'Novo caso'}</strong>
-        <span>Etapa {etapa+1} de 8</span></div>
-      <progress value={etapa+1} max="8" aria-label="Progresso" className="mt-3 w-full h-1"/>
-      {etapa>0 && <Botao className="livre self-end !bg-[#ebe8e0]" onClick={voltar}><Pencil/>{anteriores[etapa]}</Botao>}
-      <h1 tabIndex={-1} className="outline-none! mb-6">{perguntas[etapa]}</h1>
-      <form key={etapa} className="grid gap-3 mt-auto" onSubmit={e=>{
+    <main className="limite formulario-ficha">
+      <div className="identificacao-ficha">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <strong className="aba-ficha">{editar?'Editar caso':'Novo caso'}</strong>
+          <span className="etapa-ficha">Etapa {etapa+1} de 8</span>
+        </div>
+        <progress value={etapa+1} max="8" aria-label="Progresso"/>
+        <h1 tabIndex={-1}>{perguntas[etapa]}</h1>
+        {etapa>0 && <Botao className="livre revisao-ficha mt-3" onClick={voltar}><Pencil/>{anteriores[etapa]}</Botao>}
+      </div>
+      <form key={etapa} className="respostas-ficha" onSubmit={e=>{
         e.preventDefault()
         if(etapa===7) concluir(c)
         else avancar()

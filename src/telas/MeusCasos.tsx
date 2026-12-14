@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ArrowDownToLine, ArrowUpFromLine, ChevronRight, FolderOpen, Plus, Paperclip } from 'lucide-react'
+import { ArrowDownToLine, ArrowUpFromLine, ChevronRight, Plus, Paperclip } from 'lucide-react'
 import { exportar, importar } from '../dados/banco'
 import type { Caso } from '../dados/caso'
 import { analisar } from '../regras/analisar'
@@ -23,37 +23,46 @@ export function MeusCasos({casos,abrir,atualizar}:Props){
   return <>
     <Cabecalho/>
     <main className="limite">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1>Meus casos</h1>{casos.length>0 && criar}
+      <div className="capa-ficha">
+        <div className="grupo">
+          <span className="aba-ficha">Cobrança depois do cancelamento</span>
+          <h1>Meus casos</h1>
+        </div>
+        {criar}
       </div>
-      <p className="mt-2 text-[var(--apoio)]">Cobrança depois do cancelamento</p>
-      {!casos.length && <div className="py-12 grid justify-items-center gap-5 text-center">
-        <FolderOpen className="!size-14 text-[var(--verde)]"/>
-        <p className="max-w-72">Reúna as faturas e os protocolos para contestar uma cobrança.</p>{criar}
-      </div>}
+      {!casos.length && <section className="pasta-vazia">
+        <div>
+          <h2>Nenhum caso registrado</h2>
+          <p>Reúna as faturas e os protocolos para contestar uma cobrança.</p>
+        </div>
+        <img className="pasta-desenho" src="/pasta-arquivo.svg" width={308} height={207} alt=""/>
+      </section>}
       {[false,true].map(fechado=>{
         const grupo=casos.filter(c=>c.encerrado===fechado).sort((a,b)=>b.pedido.localeCompare(a.pedido))
-        return grupo.length>0 && <section key={String(fechado)} className="grid gap-3 mt-10">
+        return grupo.length>0 && <section key={String(fechado)} className="lista-arquivo">
           <h2>{fechado?'Encerrados':'Em andamento'}</h2>
           {grupo.map(c=>{
             const {total,status,principal}=analisar(c,hoje())
-            return <button key={c.codigo} className="folha text-left hover:border-neutral-500" onClick={()=>abrir(c)}>
-              <div className="flex justify-between items-start gap-2 flex-wrap">
-                <h3>{c.operadora} · {c.servico}</h3><span className={'selo '+status.cor}>{status.texto}</span>
+            return <button key={c.codigo} className="ficha-caso" onClick={()=>abrir(c)}>
+              <div>
+                <span className="codigo">Caso {c.codigo}</span>
+                <h3>{c.operadora} · {c.servico}</h3>
+                <span className="miudo flex items-center gap-1"><Paperclip/>{c.provas.length} {c.provas.length===1?'prova':'provas'}</span>
               </div>
-              <div className="flex justify-between items-center my-3">
-                <div><small>Valor em disputa</small><div className="text-2xl font-semibold">{reais(total)}</div></div><ChevronRight/>
+              <div className="valor-ficha">
+                <small>Valor em disputa</small><strong>{reais(total)}</strong>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 miudo border-t border-[var(--linha)] pt-3">
-                <span>{principal&&!fechado?principal.titulo+' · '+dataBR(principal.data):'Caso '+c.codigo}</span>
-                <span className="flex items-center gap-1"><Paperclip/>{c.provas.length} {c.provas.length===1?'prova':'provas'}</span>
+              <div className="prazo-ficha">
+                <span className={'selo '+status.cor}>{status.texto}</span>
+                {principal&&!fechado && <div className="mt-2">{principal.titulo} · {dataBR(principal.data)}</div>}
               </div>
+              <ChevronRight/>
             </button>
           })}
         </section>
       })}
     </main>
-    <footer className="limite mt-auto border-t border-[var(--linha)] py-6">
+    <footer className="limite rodape-arquivo mt-auto border-t border-[var(--linha)]">
       <p className="miudo">Seus casos ficam neste navegador. Guarde uma cópia privada antes de trocar de aparelho ou limpar os dados.</p>
       <div className="flex flex-wrap gap-2 mt-2 -ml-2">
         {casos.length>0 && <Botao className="livre" onClick={()=>exportar(casos)}><ArrowDownToLine/>Exportar backup</Botao>}

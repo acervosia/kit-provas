@@ -36,14 +36,22 @@ export function Provas({caso:c,ir,salvar}:Acoes){
   return <>
     <Cabecalho voltar={()=>ir('casos')} nome="Meus casos" acao={<small>{c.operadora} · {c.servico}</small>}/>
     <main className="limite">
-      <h1>Provas</h1>
-      <p className="mt-3">Junte faturas, recibos e prints. Selecione o tipo de cada documento.</p>
+      <div className="titulo-ficha">
+        <div className="grupo">
+          <span className="aba-ficha">Documentos do caso</span>
+          <h1>Provas</h1>
+          <p>Junte faturas, recibos e prints. Selecione o tipo de cada documento.</p>
+        </div>
+        <Botao disabled={lendo} onClick={()=>abrir(true)}><Plus/>{lendo?'Lendo arquivo…':'Adicionar prova'}</Botao>
+      </div>
       {c.cobrancas.length>1 && <p className="miudo">A linha do tempo agrupa faturas e recibos deste caso.</p>}
-      {!c.provas.length && <p className="miudo">Ainda sem anexos. Você pode adicioná-los depois.</p>}
-      <ul>{c.provas.map((p,i)=><li key={i} className="flex items-start gap-3 py-5 border-b border-[var(--linha)]">
+      <section className="painel-provas">
+        <h2>{c.provas.length===1?'1 arquivo':c.provas.length+' arquivos'}</h2>
+        {!c.provas.length && <p className="miudo">Ainda sem anexos. Você pode adicioná-los depois.</p>}
+      <ul>{c.provas.map((p,i)=><li key={i} className="flex items-start gap-2 sm:gap-4 py-4">
         <button aria-label={'Baixar '+p.nome} onClick={()=>baixar(p.arquivo,p.nome)}
-          className="w-12 h-16 shrink-0 rounded-lg bg-white grid place-items-center border border-[var(--linha)]">
-          {p.arquivo.startsWith('data:image')?<img src={p.arquivo} className="w-full h-16 object-cover rounded-lg" alt=""/>:
+          className="arquivo-miniatura w-12 h-16 shrink-0 grid place-items-center">
+          {p.arquivo.startsWith('data:image')?<img src={p.arquivo}  alt=""/>:
             <span className="grid justify-items-center gap-1 text-xs"><FileText/>PDF</span>}
         </button>
         <div className="grow">
@@ -57,7 +65,7 @@ export function Provas({caso:c,ir,salvar}:Acoes){
           if(confirm('Remover '+p.nome+' deste caso?')) void salvar({...c,provas:c.provas.filter((_,n)=>n!==i)})
         }}><X/></Botao>
       </li>)}</ul>
-      <Botao className="w-full" disabled={lendo} onClick={()=>abrir(true)}><Plus/>{lendo?'Lendo arquivo…':'Adicionar prova'}</Botao>
+      </section>
       <p className="miudo">Os anexos ficam só neste aparelho. Toque na miniatura para baixar.</p>
       <input hidden type="file" ref={campo} onChange={e=>{
         const f=e.target.files?.[0]; if(f) anexar(f);e.target.value=''
